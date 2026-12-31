@@ -75,8 +75,9 @@ int main(void) {
 
     while (1) {
         scanKeys();
-        u32 keysDown = keysDown();
-        u32 keysHeld = keysHeld();
+        u32 kd = keysDown();
+        u32 kh = keysHeld();
+
 
         if (keysDown & (KEY_L | KEY_R)) p1.lCancelWindow = 7;
         if (p1.lCancelWindow > 0) p1.lCancelWindow--;
