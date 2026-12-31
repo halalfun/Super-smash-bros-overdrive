@@ -29,6 +29,8 @@ bool checkCollision(int x1, int y1, int w1, int h1, int x2, int y2, int w2, int 
     return (x1 < x2 + w2 && x1 + w1 > x2 && y1 < y2 + h2 && y1 + h1 > y2);
 }
 int main(void) {
+    powerOn(POWER_ALL_2D);
+    lcdMainOnTop();
     videoSetMode(MODE_5_2D);
     vramSetBankA(VRAM_A_MAIN_BG);
     int bg = bgInit(3, BgType_Bmp16, BgSize_B16_256x256, 0, 0);
