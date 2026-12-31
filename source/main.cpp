@@ -21,7 +21,7 @@ void drawRect(u16* buffer, int x, int y, int w, int h, u16 color) {
         if (py < 0 || py >= SCREEN_H) continue;
         for (int px = x; px < x + w; px++) {
             if (px < 0 || px >= SCREEN_W) continue;
-            buffer[py * SCREEN_W + px] = color;
+            buffer[py * SCREEN_W + px] = color | BIT(15);
         }
     }
 }
@@ -32,6 +32,7 @@ int main(void) {
     powerOn(POWER_ALL_2D);
     lcdMainOnTop();
     videoSetMode(MODE_5_2D);
+    videoSetModeSub(MODE_0_2D);
     vramSetBankA(VRAM_A_MAIN_BG);
     int bg = bgInit(3, BgType_Bmp16, BgSize_B16_256x256, 0, 0);
     u16* videoBuffer = bgGetGfxPtr(bg);
